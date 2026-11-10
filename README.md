@@ -54,14 +54,37 @@ How to build and run code
              All programs use main() fro driver.c with calls asm_main.
 
       How the implementation works
-         2.a: Name, range check and loop 
+         2.1: Name, range check and loop 
              cmp compares two values and set flags; jle and jge jump depending on those flags. This is how an if statement becomes assenmbly
+             loop decrements ECX and jumps bask untill it reaches 0
+
+         2.2: Array and sum
+             resd 100 reserves space for 100 doule words(4 byte each)
+             The pointer moves by 4 bytes because each element is 32 bit
+             A second loop adds each element to a running total, then print_int prints it.
+
+         2.3: Range sum
+         The program reads a start and an end value, check 1<= start <= end <= 100, and prints an error otherwise.
+         It then sume only the elements from start to end
+         Also array index 0 holds value 1, so the address is array + (start - 1)*4
+
+
+         
 
 How to build and run this code
    cd ~/worksheet1-2
    nasm -f elf task2_1.asm -o task2_1.o
    gcc -m32 driver.o task2_1.o asm_io.o -o task2_1
    ./task2
+
+
+
+
+
+
+
+Task 4
+to make a note
   
 
 
