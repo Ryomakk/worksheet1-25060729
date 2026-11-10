@@ -4,25 +4,20 @@ repo-name
   src
   aaa
 
-#worksheet1 task1
+#worksheet1 
+ #task1
+   This introduces basic x86(32bit) assembly programming and how to call it from C
 
-task1.asm: adding two integers
+         Program1: Implements asm.main, which adds two integers stored in global memory and prints the result using provided print_int routine (lecture week 8 slide18)
 
-This program adds two integers stored in global memory and prints the result.
+         Program2: Implements the program from slide 22 of the lecture material, then duilds and runs it.
 
-key lines in task1_2.asm
-   mov eax , [integer1] ;load the value of integer1 into eax
-   add eax , [integer2] ;add integer2 to eax
-   call print_int       ;print the number in eax
-
-The square b
- 
+         A C driver(driver.c) provides main(), which calls the assembly function asm_main
 
 
 
-
-
-how to build and run code
+How to build and run code
+   The programs were built on the remote(csctcloud.uwe.ac.uk) with the following commads(32-bit build on a 64-bit machine, hence -32)
 
   cd src
    nasm -f elf task1.asm -o task1.o
@@ -31,9 +26,12 @@ how to build and run code
    gcc -m32 driver.o task1.o asm_io.o -o task1
    ./task1
 
+   Output
 
 
-task1_2 slide page 22
+
+ #task1_2 slide page 22
+  It implements the program from slide 22 of the week of 8 lecture.
 
   how to build and run code
      cd ~/worksheet1-2/src
@@ -47,21 +45,26 @@ task1_2 slide page 22
 
 
 
-Task2
+   #Task2
+      It covers loops and condition in x86 assembly 
+         
+         #2.a:Asks for the user's name and number, checks that the number is greater than 50 and less than 100, and prints a welcome message that mnay times. If the number is out of range, an error message is printed.
+         #2.b:Defines an array of 100 elements, initilize it with 1 to 100, sums it and prints the result
+         #2.c:Checking that the range is valid, and printing the sum of that range.
+             All programs use main() fro driver.c with calls asm_main.
+
+      How the implementation works
+         2.a: Name, range check and loop 
+             cmp compares two values and set flags; jle and jge jump depending on those flags. This is how an if statement becomes assenmbly
 
 How to build and run this code
-   nano task2_1.asm
+   cd ~/worksheet1-2
    nasm -f elf task2_1.asm -o task2_1.o
    gcc -m32 driver.o task2_1.o asm_io.o -o task2_1
+   ./task2
   
 
 
-When the number is typed 66, there are Welcome, Ryoma 66 times.
-    PICTURE
 
-When the number is typed over 100, it shows up like this
-   PICTURE
-When the number is typed under 50, it shows up like this
-   PICTURE
 
   
