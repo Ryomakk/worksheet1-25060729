@@ -6,6 +6,10 @@ repo-name
 
 #worksheet1 
  #task1
+
+ 1,1 Aim 
+ 
+ 
    This introduces basic x86(32bit) assembly programming and how to call it from C
 
          Program1: Implements asm.main, which adds two integers stored in global memory and prints the result using provided print_int routine (lecture week 8 slide18)
@@ -16,7 +20,7 @@ repo-name
 
 
 
-How to build and run code
+1.2 How to build and run code
    The programs were built on the remote(csctcloud.uwe.ac.uk) with the following commads(32-bit build on a 64-bit machine, hence -32)
 
   cd src
