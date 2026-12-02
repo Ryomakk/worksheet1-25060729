@@ -2,7 +2,7 @@ Operating Systems - Worksheet 1: An echo of Assembler
 
 Repository structure
 
-'''
+```
 worksheet1-2/
   README.md
   Makefile
@@ -16,7 +16,7 @@ worksheet1-2/
     task2_1.asm
     task2_2.asm
     task2_3.asm
-'''
+```
 
 All programs are 32-bit x86 assembly (NASM) called from a small C driver ('driver.c'). The whole project is built with 'make' (see Task 3).
 
@@ -26,13 +26,13 @@ Task 1 - First assembler programs
 
 1.1 Aim
 
-Write an assembler function 'asm_main' that is called from C, adds two integers stored in global memory, and prints the result with the provided 'print_int' routine. Then do the same for the second program from slide 22 of the week 8 lecture ('task1_2.asm').
+Write an assembler function `asm_main` that is called from C, adds two integers stored in global memory, and prints the result with the provided `print_int` routine. Then do the same for the second program from slide 22 of the week 8 lecture ('task1_2.asm').
 
 1.2 How it works
 
-'driver.c' contains a normal C 'main', which calls 'asm_main':
+`driver.c` contains a normal C `main`, which calls `asm_main`:
 
-'''c
+```c
 int __attribute__((cdecl)) asm_main( void );
 
 int main() {
@@ -40,22 +40,22 @@ int main() {
     ret_status = asm_main();
     return ret_status;
 }
-'''
+```
 
-'asm_main' is declared 'global' in the assembler file so the C linker can find it. The 'asm_io.asm' / 'asm_io.inc' files provide the helper routines ('print_int', 'print_string', 'print_nl', 'read_int', ...).
+`asm_main`is declared `global` in the assembler file so the C linker can find it. The `asm_io.asm`/ `asm_io.inc` files provide the helper routines (`print_int`, `print_string`, `print_nl`, `read_int`, ...).
 
 task1.asm - add two integers
 
 
 
-'''nasm
+```nasm
 integer1     dd 15  ;first int 
 integer2     dd 6   ;second int
 
 mov eax, [integer1]
 add eax, [integer2]
 call print_int
-'''
+```
 
 - The two numbers live in the `.data` segment (global memory).
 - One number is loaded into `eax` with `mov`, the other is added with `add`, then `print_int` prints `eax`.
@@ -199,7 +199,7 @@ Error: the number must be less than 100
 Test results:
 
  Input | Expected | Test Result |
-
+|---|---|---|
  66 | 66 welcome messages | Pass |
  99 | 99 welcome messages |  Pass |
  51 | 51 welcome messages | Pass|
@@ -213,8 +213,6 @@ Test results:
 2.4 task2_2.asm - sum of an array
 
 The array holds 100 four-byte integers (`resd 100`). The first loop stores `1..100`, the second loop adds every element to a running total.
-
-
 
 
 ```nasm
@@ -282,7 +280,7 @@ range_loop:
 Test results:
 
 | Start | End | Expected | Test Result |
-
+|---|---|---|---|
 | 33 | 88 | 3388 | pass |
 | 1 | 10 | 55 |pass |
 | 50 | 60 | 605 | pass |
