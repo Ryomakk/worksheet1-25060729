@@ -49,7 +49,12 @@ task1.asm - add two integers
 
 
 '''nasm
-; (snippet from task1.asm goes here)
+integer1     dd 15  ;first int 
+integer2     dd 6   ;second int
+
+mov eax, [integer1]
+add eax, [integer2]
+call print_int
 '''
 
 - The two numbers live in the `.data` segment (global memory).
@@ -59,7 +64,16 @@ task1_2.asm - slide 22 program
 
 
 ```nasm
-; (snippet from task1_2.asm goes here)
+    call read_int           ; read the first integer
+    mov  [integer1], eax    ; store it in memory
+    call read_int           ; read the second integer
+    mov  [integer2], eax    ; store it in memory
+
+    mov  eax, [integer1]    ; eax = first integer
+    add  eax, [integer2]    ; eax += second integer
+    mov  [result], eax      ; store the result
+    mov  eax, [result]
+    call print_int          ; print the result
 ```
 
 - Reads two numbers with `read_int`, adds them and prints the result with a message.
@@ -101,7 +115,7 @@ Task 2 - Loops and conditionals
 
 2.1 Aim
 
-Translate C-style loops and `if` statements into assembler, using sections 2.2 and 2.3 of assembly Language*. Three programs were written:
+Translate C-style loops and `if` statements into assembler, using sections 2.2 and 2.3 of assembly Language. Three programs were written:
 
 | Program | What it does |
 
@@ -130,7 +144,15 @@ Assembler has no `for` or `if`. Both are built from a comparison and a jump:
 
 
 ```nasm
-; (range check + loop snippet from task2_1.asm goes here)
+%include "asm_io.inc"
+
+segment .data
+prompt_name db "Enter your name: ", 0
+prompt_num  db "How many times (51-99)? ", 0
+welcome1    db "Welcome, ", 0
+welcome2    db "!", 0
+err_low     db "Error: number must be greater than 50.", 0
+err_high    db "Error: number must be less than 100.", 0
 ```
 
 When you type between 51-99, for example typed 66
@@ -142,23 +164,25 @@ For example typed 12, it shows up like this picture.
 
 ![alt text](screenshots/task2_1_2.png)
 
+Error: the number must be greater than 50
+
 When you type over 99 as well, it shows up
 
 ![alt text](screenshots/task2_1_3.png)
 
+Error: the number must be less than 100
+
 Test results:
 
- Input | Expected | Result |
+ Input | Expected | Test Result |
 
- 66 | 66 welcome messages | sucess |
- 99 | 99 welcome messages |  sucess |
- 51 | 51 welcome messages | sucess|
- 10 | error: too small | fail|
- 50 | error | fail|
- 100 | error |fail |
- 150 | error: too large | fail |
-
-
+ 66 | 66 welcome messages | Pass |
+ 99 | 99 welcome messages |  Pass |
+ 51 | 51 welcome messages | Pass|
+ 10 | error: too small | Pass|
+ 50 | error | Pass|
+ 100 | error |Pass |
+ 150 | error: too large | Pass |
 
 
 
@@ -167,15 +191,31 @@ Test results:
 The array holds 100 four-byte integers (`resd 100`). The first loop stores `1..100`, the second loop adds every element to a running total.
 
 
-```nasm
-; (fill loop + sum loop snippet from task2_2.asm goes here)
-```
-
 Output:
 
+```nasm
+    ; fill array with 1..100
+    mov  ecx, 100
+    mov  ebx, array
+    mov  eax, 1
+fill:
+    mov  [ebx], eax
+    add  ebx, 4
+    inc  eax
+    loop fill
+
+    ; sum the array
+    mov  ecx, 100
+    mov  ebx, array
+    mov  eax, 0
+sum_loop:
+    add  eax, [ebx]
+    add  ebx, 4
+    loop sum_loop
+
 ```
+
 Sum of 1 to 100 = 5050
-```
 
 This matches the formula n(n+1)/2 = 100 x 101 / 2 = 5050.
 
@@ -187,19 +227,44 @@ The program asks for a start and an end, validates that `1 <= start <= end <= 10
 
 
 ```nasm
-; (validation + range loop snippet from task2_3.asm goes here)
+  ; validate: 1 <= start <= end <= 100
+    cmp  dword [range_start], 1
+    jl   bad_range
+    mov  eax, [range_start]
+    cmp  eax, [range_end]
+    jg   bad_range
+    cmp  dword [range_end], 100
+    jg   bad_range
+
+    ; count = end - start + 1
+    mov  ecx, [range_end]
+    sub  ecx, [range_start]
+    inc  ecx
+
+    ; pointer = array + (start - 1) * 4
+    mov  ebx, [range_start]
+    dec  ebx
+    shl  ebx, 2
+    add  ebx, array
+
+    ; sum the range
+    mov  eax, 0
+range_loop:
+    add  eax, [ebx]
+    add  ebx, 4
+    loop range_loop
 ```
 
 Test results:
 
-| Start | End | Expected | Result |
+| Start | End | Expected | Test Result |
 
-| 33 | 88 | 3388 | sucess |
-| 1 | 10 | 55 |sucess |
-| 50 | 60 | 605 | sucess |
-| 10 | 5 | error (start > end) | fail |
-| 0 | 5 | error | fail|
-| 1 | 101 | error | fail|
+| 33 | 88 | 3388 | pass |
+| 1 | 10 | 55 |pass |
+| 50 | 60 | 605 | pass |
+| 10 | 5 | error (start > end) | pass |
+| 0 | 5 | error | pass|
+| 1 | 101 | error | pass|
 
 Check for 33 to 88: (33 + 88) x 56 / 2 = 3388.
 
@@ -256,11 +321,11 @@ Other rules compile `driver.c`, and `clean` removes all generated files. `.PHONY
 
 3.4 Demonstration
 
-**1. Full build from scratch** (`make clean` then `make`) - all five programs are built:
+1. Full build from scratch (`make clean` then `make`) - all five programs are built:
 
 ![alt text](screenshots/task3_1.png)
 
-**2. Running `make` again** - nothing has changed, so nothing is rebuilt:
+2. Running `make` again** - nothing has changed, so nothing is rebuilt:
 
 ```
 make: Nothing to be done for 'all'.
@@ -269,7 +334,7 @@ make: Nothing to be done for 'all'.
 ![alt text](screenshots/task3_2.png)
 
 
-**3. After `touch src/task2_2.asm`** - only `task2_2` is assembled and linked again:
+3. After `touch src/task2_2.asm` - only `task2_2` is assembled and linked again:
 
 ```
 nasm -f elf -I src/ src/task2_2.asm -o src/task2_2.o
