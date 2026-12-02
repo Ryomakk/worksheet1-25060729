@@ -137,15 +137,13 @@ Assembler has no `for` or `if`. Both are built from a comparison and a jump:
 
 2.3 task2_1.asm - welcome message
 
-1. Print the name prompt and read the name.
+1. Print the name prompt and read the name one character at a time with read_char until Enter is pressed, storing it in username
 2. Print the count prompt and read the number with `read_int`.
 3. Check the range. If the value is not greater than 50 or not less than 100, jump to the error message.
 4. Otherwise loop, printing the welcome message once per iteration.
 
 
 ```nasm
-%include "asm_io.inc"
-
 segment .data
 prompt_name db "Enter your name: ", 0
 prompt_num  db "How many times (51-99)? ", 0
@@ -153,6 +151,32 @@ welcome1    db "Welcome, ", 0
 welcome2    db "!", 0
 err_low     db "Error: number must be greater than 50.", 0
 err_high    db "Error: number must be less than 100.", 0
+
+segment .bss
+username resb 64
+count    resd 1
+
+segment .text
+        global asm_main
+asm_main:
+        pusha
+
+        ; ask for the name
+        mov  eax, prompt_name
+        call print_string
+
+        ; read characters until Enter (10) and store them in username
+        mov  ebx, username
+        mov  ecx, 0
+read_loop:
+        call read_char
+        cmp  eax, 10
+        je   read_done
+        cmp  ecx, 62            ; stop storing if the buffer is nearly full
+        jae  read_loop
+        mov  [ebx+ecx], al
+        inc  ecx
+        jmp  read_loop
 ```
 
 When you type between 51-99, for example typed 66
@@ -191,7 +215,7 @@ Test results:
 The array holds 100 four-byte integers (`resd 100`). The first loop stores `1..100`, the second loop adds every element to a running total.
 
 
-Output:
+
 
 ```nasm
     ; fill array with 1..100
@@ -214,7 +238,7 @@ sum_loop:
     loop sum_loop
 
 ```
-
+Output:
 Sum of 1 to 100 = 5050
 
 This matches the formula n(n+1)/2 = 100 x 101 / 2 = 5050.
@@ -325,7 +349,7 @@ Other rules compile `driver.c`, and `clean` removes all generated files. `.PHONY
 
 ![alt text](screenshots/task3_1.png)
 
-2. Running `make` again** - nothing has changed, so nothing is rebuilt:
+2. Running `make` again - nothing has changed, so nothing is rebuilt:
 
 ```
 make: Nothing to be done for 'all'.
@@ -363,5 +387,5 @@ What I learned
 
 - An assembler program can be called from C, as long as the function is `global` and uses the `cdecl` calling convention.
 - `cmp` plus a conditional jump replaces `if`, and a label plus a jump replaces `for` and `while`.
-- Addressing an array element in assembler uses `[array + index*4]`, because each integer is 4 bytes.
+- Array elements in assembler are addressed by byte offset, and each integer is 4 bytes. The programs advance a pointer with add ebx, 4, and compute a start position with (start - 1) * 4. The same element can also be written as [array + index*4].
 - A Makefile describes dependencies, so only the files that changed are rebuilt.
