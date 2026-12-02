@@ -104,7 +104,7 @@ Task 2 - Loops and conditionals
 Translate C-style loops and `if` statements into assembler, using sections 2.2 and 2.3 of assembly Language*. Three programs were written:
 
 | Program | What it does |
-|---|---|
+
 | `task2_1.asm` | Asks for a name and a number (51-99), prints a welcome message that many times, or an error if the number is out of range |
 | `task2_2.asm` | Fills an array with 1 to 100 and prints the sum |
 | `task2_3.asm` | Asks for a start and end, checks the range is valid, and prints the sum of that range |
