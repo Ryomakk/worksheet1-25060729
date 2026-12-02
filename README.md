@@ -18,7 +18,7 @@ worksheet1-2/
     task2_3.asm
 ```
 
-All programs are 32-bit x86 assembly (NASM) called from a small C driver ('driver.c'). The whole project is built with 'make' (see Task 3).
+All programs are 32-bit x86 assembly (NASM) called from a small C driver (`driver.c`). The whole project is built with `make` (see Task 3).
 
 ---
 
@@ -26,7 +26,7 @@ Task 1 - First assembler programs
 
 1.1 Aim
 
-Write an assembler function `asm_main` that is called from C, adds two integers stored in global memory, and prints the result with the provided `print_int` routine. Then do the same for the second program from slide 22 of the week 8 lecture ('task1_2.asm').
+Write an assembler function `asm_main` that is called from C, adds two integers stored in global memory, and prints the result with the provided `print_int` routine. Then do the same for the second program from slide 22 of the week 8 lecture (`task1_2.asm`).
 
 1.2 How it works
 
@@ -45,8 +45,6 @@ int main() {
 `asm_main`is declared `global` in the assembler file so the C linker can find it. The `asm_io.asm`/ `asm_io.inc` files provide the helper routines (`print_int`, `print_string`, `print_nl`, `read_int`, ...).
 
 task1.asm - add two integers
-
-
 
 ```nasm
 integer1     dd 15  ;first int 
